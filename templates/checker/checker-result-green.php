@@ -105,7 +105,7 @@
 	<div class="wp-block-group__inner-container">
 
 		<h2>Is this your website?</h2>
-		<p>Display this badge on your website to show you're using a <a href="tools/green-web-dataset/get-verified/">verified green hosting provider</a>, and support the transition to a fossil-free internet.
+		<p>Display <strong>the green web badge</strong> on your website to show you're using a <a href="tools/green-web-dataset/get-verified/">verified green hosting provider</a>, and support the transition to a fossil-free internet.
 			You can save the image or use the code to display it.</p>
 
 		<div class="wp-block-columns mb-0" style="gap: 2rem;">
@@ -120,7 +120,26 @@
 				<h3>Code</h3>
 				<pre style="filter: drop-shadow(0 10px 8px rgb(0 0 0 / 0.04)) drop-shadow(0 4px 3px rgb(0 0 0 / 0.1));"><code><?php echo htmlspecialchars( '<img src="https://app.greenweb.org/api/v3/greencheckimage/') . esc_html( $green_check_result->url ) . '?nocache=true' . htmlspecialchars( '" alt="This website runs on green hosting - verified by thegreenwebfoundation.org" width="200px" height="95px">' ); ?></code></pre>
 			</div>
-		</div>
+    </div>
+    <?php
+        if(isset($green_check_result->added_via_carbontxt) && $green_check_result->added_via_carbontxt === true):
+    ?>
+      <p style="margin-top: 2rem;">Display <strong>the carbon.txt badge</strong> on your website to show you're using a <a href="https://carbontxt.org" target="_blank">carbon.txt</a> to publish your sustainability data, and link to a summary of your disclosures.
+        You can save the image or use the code to display it.</p>
+
+      <div class="wp-block-columns mb-0" style="gap: 2rem;">
+        <div class="wp-block-column">
+          <h3>carbon.txt badge</h3>
+<img style="filter: drop-shadow(0 10px 8px rgb(0 0 0 / 0.04)) drop-shadow(0 4px 3px rgb(0 0 0 / 0.1));" src="<?php echo esc_url(URL_DIR) . 'public/img/carbontxt-web-badge.png'; ?>" alt="Digital sustainability matters: Discover our data and policy." width="200px" height="95px">
+          <p>This image is in .png format and is 200px by 95px tall.</p>
+        </div>
+
+        <div class="wp-block-column">
+          <h3>Code</h3>
+        <pre style="filter: drop-shadow(0 10px 8px rgb(0 0 0 / 0.04)) drop-shadow(0 4px 3px rgb(0 0 0 / 0.1));"><code><?php echo htmlspecialchars('<a target="_blank" href="https://carbontxt.org/tools/validator?domain=') . $green_check_result->url . htmlspecialchars('"><img src="'). esc_url(URL_DIR) . 'public/img/carbontxt-web-badge.png' . htmlspecialchars( '" alt="Digital sustainbility matters. Discover our data and policy" width="200px" height="95px" /></a>' ); ?></code></pre>
+        </div>
+      </div>
+    <?php endif; ?>
 	</div>
 </div>
 
