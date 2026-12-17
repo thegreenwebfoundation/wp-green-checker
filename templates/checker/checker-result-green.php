@@ -86,7 +86,7 @@
             if(isset($green_check_result->added_via_carbontxt) && $green_check_result->added_via_carbontxt === true):
         ?>
           <p style="margin-top: 2em;">
-            <img style="height: 2em; position: relative; top: -3px; padding-right: 0.5em; vertical-align: middle;" src="<?php echo esc_url( URL_DIR ) . 'public/img/carbontxt-logo.svg'; ?>" alt=""> Powered by <a href="https://carbontxt.org" target="_blank">carbon.txt</a>.
+            <img style="height: 2em; position: relative; top: -3px; padding-right: 0.5em; vertical-align: middle;" src="<?php echo esc_url( URL_DIR ) . 'public/img/carbontxt-logo.svg'; ?>" alt=""> This site uses <a href="https://carbontxt.org" target="_blank">carbon.txt</a> to share sustainability data and policy.
           </p>
         <?php
             endif;
